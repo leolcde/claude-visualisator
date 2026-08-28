@@ -1,0 +1,1 @@
+{ "name": "mkt", "plugins": [ { "name": "demo" }, { "name": "other" } ] }

@@ -1,0 +1,2 @@
+{ "mcpServers": { "globalsrv": { "command": "node", "args": ["srv.js"] } },
+  "projects": { "/tmp/proj": { "mcpServers": { "projsrv": { "type": "http", "url": "https://x.test/mcp" } } } } }

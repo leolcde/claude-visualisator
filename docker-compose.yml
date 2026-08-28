@@ -1,0 +1,31 @@
+# claude-visualisator — full stack in one command:
+#
+#   docker compose up --build
+#
+# then open http://localhost:8080
+#
+# The backend only ever READS your local Claude Code data — every mount below
+# is read-only (:ro) and no endpoint writes to disk.
+
+services:
+  backend:
+    build: ./backend
+    volumes:
+      # ~/.claude  and  ~/.claude.json  (override with CLAUDE_DIR / CLAUDE_JSON in .env)
+      - ${CLAUDE_DIR:-${HOME}/.claude}:/claude:ro
+      - ${CLAUDE_JSON:-${HOME}/.claude.json}:/claude.json:ro
+      # this repo, so project-scoped settings / .mcp.json are picked up
+      - ./:/project:ro
+    expose:
+      - "7777"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      # Bound to localhost only — the dashboard surfaces your settings, which
+      # can contain API keys / tokens. Change to "0.0.0.0" at your own risk.
+      - "127.0.0.1:${WEB_PORT:-8080}:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

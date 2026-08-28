@@ -1,0 +1,7 @@
+Dockerfile
+.dockerignore
+*.md
+internal/scanner/testdata
+server
+claude-visualisator
+*.out

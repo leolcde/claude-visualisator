@@ -1,0 +1,12 @@
+# local env overrides
+.env
+.env.local
+
+# os / editor
+.DS_Store
+*.log
+*.swp
+.idea/
+
+# build output
+dist/

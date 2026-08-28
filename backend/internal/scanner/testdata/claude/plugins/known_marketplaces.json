@@ -1,0 +1,7 @@
+{
+  "mkt": {
+    "source": { "source": "github", "repo": "acme/mkt" },
+    "installLocation": "__CLAUDE__/plugins/marketplaces/mkt",
+    "lastUpdated": "2026-01-03T00:00:00.000Z"
+  }
+}
